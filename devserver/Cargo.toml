@@ -1,0 +1,16 @@
+[package]
+name = "devserver"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Runs the git-repo component on the SDK harness behind the node's HTTP routes, for local development"
+
+[dependencies]
+calimero-sdk = { git = "https://github.com/calimero-network/core", rev = "b3ba7ef1bc01af095beab22be5e971402bf1c80a", features = ["testing"] }
+calimero-app-build = { git = "https://github.com/calimero-network/core", rev = "b3ba7ef1bc01af095beab22be5e971402bf1c80a" }
+serde_json = "1"
+sha2 = "0.10"
+git-repo = { path = "../app" }
+ed25519-dalek = "2"
+
+[workspace]

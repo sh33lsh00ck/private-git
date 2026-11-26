@@ -1,0 +1,28 @@
+[package]
+name = "git-repo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "One git repository as a Calimero app instance: refs, pack manifest, commit index"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# calimero-sdk is not on crates.io: it comes from core's git repository at the release the
+# target cluster runs (here: the commit this prototype was built against, 1.0.0-rc.37).
+[dependencies]
+calimero-sdk = { git = "https://github.com/calimero-network/core", rev = "b3ba7ef1bc01af095beab22be5e971402bf1c80a" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+miniz_oxide = "0.8"
+sha1 = "0.10"
+sha2 = "0.10"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+calimero-sdk = { git = "https://github.com/calimero-network/core", rev = "b3ba7ef1bc01af095beab22be5e971402bf1c80a", features = ["testing"] }
+calimero-app-build = { git = "https://github.com/calimero-network/core", rev = "b3ba7ef1bc01af095beab22be5e971402bf1c80a" }
+tempfile = "3"
+
+# Standalone: the tests build this crate for wasm32-wasip2.
+[workspace]
